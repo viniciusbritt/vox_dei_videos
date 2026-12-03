@@ -1,0 +1,26 @@
+{
+ "saida": "shorts/fabio-estilos",
+ "nome": "e5-palavras-para-quem-esta-cansado",
+ "duracao": 10,
+ "estilo": "E5",
+ "musica": "esperanca",
+ "titulo": "Palavras para quem está cansado",
+ "itens": [
+  {
+   "ref": "Mateus 11:28",
+   "texto": "“Vinde a mim, todos os que estais ==cansados== e sobrecarregados, e eu vos aliviarei.”"
+  },
+  {
+   "ref": "Isaías 40:31",
+   "texto": "“Os que esperam no Senhor ==renovarão as suas forças==.”"
+  },
+  {
+   "ref": "Salmo 55:22",
+   "texto": "“==Lança o teu cuidado sobre o Senhor==, e ele te susterá.”"
+  },
+  {
+   "ref": "Filipenses 4:13",
+   "texto": "“==Posso todas as coisas== naquele que me fortalece.”"
+  }
+ ]
+}
