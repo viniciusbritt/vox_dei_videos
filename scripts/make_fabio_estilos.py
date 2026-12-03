@@ -183,8 +183,12 @@ def e6(spec, rng):
     """Bíblia fotografada: foto da página em branco (gerada no Flow/ChatGPT) + texto plano em perspectiva, multiplicado
     sobre o papel (mantém sombras e luz), grifo verde-limão em multiply."""
     bg = Image.open(spec["foto"]).convert("RGB"); bw, bh = bg.size
+    q0 = [tuple(p_) for p_ in spec["quad"]]                    # TL, TR, BR, BL na foto original
+    if spec.get("flip"):                                       # espelha a foto: a Bíblia passa a ficar inclinada para a esquerda
+        bg = bg.transpose(Image.FLIP_LEFT_RIGHT)
+        tl, tr, br, bl = q0; q0 = [(bw - tr[0], tr[1]), (bw - tl[0], tl[1]), (bw - bl[0], bl[1]), (bw - br[0], br[1])]
     bg = bg.resize((W, H), Image.LANCZOS); k = W / bw
-    quad = [(x * k, y * k) for x, y in spec["quad"]]          # TL, TR, BR, BL na foto original
+    quad = [(x * k, y * k) for x, y in q0]
     FW, FH = 760, 1180
     flat = hl = dt = dh = None
     def draw(sc):
@@ -215,7 +219,7 @@ def e6(spec, rng):
         y = run(spec["texto"], f_r, 0, y, FW - 6)
         return y
 
-    sc = 1.0
+    sc = spec.get("escala_max", 1.0)
     while True:
         yy = draw(sc)
         if yy <= FH - 8 or sc < 0.5:
