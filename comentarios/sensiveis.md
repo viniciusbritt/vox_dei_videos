@@ -6,3 +6,4 @@
 
 ## 2026-12-01
 - @cleidefavesalves-th6tz, vídeo "OS 5 SALMOS MAIS PODEROSOS PARA DORMIR": "Meus filhos   jhonathan Joana  Joice  Paulo Henrique  filho   meu irmão  que está  enternádo" → resposta: "Cleide, estamos orando pelos seus filhos Jhonathan, Joana, Joice e Paulo Henrique, e pelo seu irmão internado. Que Deus dê a ele cura e força, e a você muita paz nesses dias."
+- 03/12 YT: Marli (@marlidias9793, Salmos 127 e 128): pede libertação dos vícios do filho Luiz Felipe; respondido com acolhimento.
