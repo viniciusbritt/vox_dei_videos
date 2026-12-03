@@ -1,0 +1,41 @@
+{
+ "saida": "shorts/fabio-estilos",
+ "nome": "e6-salmo-55-22-luz-tarde",
+ "estilo": "E6",
+ "duracao": 10,
+ "musica": "esperanca",
+ "foto": "/home/user/salmos-do-ceu-conta-vinicius/mentor/benchmark/2026-12-03-fabio-novos/e6-fundo-biblia-em-branco-01.png",
+ "quad": [
+  [
+   258,
+   370
+  ],
+  [
+   895,
+   452
+  ],
+  [
+   845,
+   1420
+  ],
+  [
+   70,
+   1290
+  ]
+ ],
+ "titulo": "Salmo 55:22",
+ "num": "22",
+ "versiculo": "“Lança o teu cuidado sobre o Senhor, e ele te susterá; nunca permitirá que o justo seja abalado.”",
+ "texto": "==Entregue o peso a Deus== hoje. Você não foi feito para carregar tudo sozinho. ==Lance sobre Ele a sua preocupação==, a sua saúde, a sua família e o seu trabalho. ==Deus sustenta== quem confia nele, e a sua paz não depende do tamanho do problema. Quando o dia pesar, pare, respire e ==diga: “Senhor, eu confio”==. Ele ouve cada oração, mesmo a que você só consegue sussurrar. Se você crê, escreva um ==“Amém”== agora e compartilhe com quem está cansado.",
+ "flip": true,
+ "escala_max": 1.6,
+ "grade": {
+  "rgb": [
+   1.06,
+   0.94,
+   0.82
+  ],
+  "brilho": 0.93,
+  "gama": 1.08
+ }
+}

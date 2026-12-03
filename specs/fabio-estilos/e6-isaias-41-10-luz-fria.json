@@ -1,0 +1,41 @@
+{
+ "saida": "shorts/fabio-estilos",
+ "nome": "e6-isaias-41-10-luz-fria",
+ "estilo": "E6",
+ "duracao": 10,
+ "musica": "alvorada",
+ "foto": "/home/user/salmos-do-ceu-conta-vinicius/mentor/benchmark/2026-12-03-fabio-novos/e6-fundo-biblia-em-branco-01.png",
+ "quad": [
+  [
+   258,
+   370
+  ],
+  [
+   895,
+   452
+  ],
+  [
+   845,
+   1420
+  ],
+  [
+   70,
+   1290
+  ]
+ ],
+ "titulo": "Isaías 41:10",
+ "num": "10",
+ "versiculo": "“Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te fortaleço, e te ajudo.”",
+ "texto": "==Deus não vai soltar a sua mão.== O medo de hoje não é maior do que a promessa de ontem. ==Respire fundo e entregue a Ele== o que pesa no seu coração. Ele fortalece quem confia, ajuda quem pede e caminha ao lado de quem não se sente capaz. ==Dê o próximo passo sem medo==, porque Deus já está nele. Se você crê, escreva um ==“Amém”== agora e envie esta palavra a quem precisa.",
+ "flip": true,
+ "escala_max": 1.6,
+ "grade": {
+  "rgb": [
+   0.9,
+   0.97,
+   1.06
+  ],
+  "brilho": 1.04,
+  "gama": 0.95
+ }
+}
