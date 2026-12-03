@@ -170,7 +170,69 @@ def e9(spec, rng):
     return im.convert("RGB")
 
 
-ESTILOS = {"E1": e1, "E2": e2, "E3": e3, "E5": e5, "E8": e8, "E9": e9}
+
+def persp_coeffs(dst, src):
+    """Coeficientes PIL (saída->entrada): dst = 4 pontos da página na imagem final, src = 4 cantos do texto plano."""
+    A, B = [], []
+    for (x, y), (u, v) in zip(dst, src):
+        A += [[x, y, 1, 0, 0, 0, -u * x, -u * y], [0, 0, 0, x, y, 1, -v * x, -v * y]]; B += [u, v]
+    return np.linalg.solve(np.array(A, float), np.array(B, float))
+
+
+def e6(spec, rng):
+    """Bíblia fotografada: foto da página em branco (gerada no Flow/ChatGPT) + texto plano em perspectiva, multiplicado
+    sobre o papel (mantém sombras e luz), grifo verde-limão em multiply."""
+    bg = Image.open(spec["foto"]).convert("RGB"); bw, bh = bg.size
+    bg = bg.resize((W, H), Image.LANCZOS); k = W / bw
+    quad = [(x * k, y * k) for x, y in spec["quad"]]          # TL, TR, BR, BL na foto original
+    FW, FH = 760, 1180
+    flat = hl = dt = dh = None
+    def draw(sc):
+        nonlocal flat, hl, dt, dh
+        flat = Image.new("L", (FW, FH), 0); hl = Image.new("L", (FW, FH), 0)
+        dt, dh = ImageDraw.Draw(flat), ImageDraw.Draw(hl)
+        f_h = fnt("tinos-700.ttf", 84 * sc); f_n = fnt("tinos-400.ttf", 34 * sc); f_b = fnt("tinos-700.ttf", 60 * sc); f_r = fnt("tinos-400.ttf", 60 * sc)
+        y = 2; dt.text((0, y), spec["titulo"], font=f_h, fill=255); y += int(118 * sc)
+        dt.text((0, y + 6), spec["num"], font=f_n, fill=255)
+        def run(text, font, x0, y, maxw=FW):
+            ws = words_of(text); lines, cur, cw = [], [], 0
+            for w, hlt in ws:
+                f = f_b if hlt else font; wd = f.getlength(w) + f.getlength(" ")
+                if cur and x0 + cw + wd > maxw:
+                    lines.append(cur); cur, cw = [], 0
+                cur.append((w, hlt)); cw += wd
+            if cur: lines.append(cur)
+            for ln in lines:
+                x = x0; h_ = int(font.size * 1.3)
+                for w, hlt in ln:
+                    f = f_b if hlt else font
+                    if hlt:
+                        dh.rounded_rectangle((x - 6, y + 4, x + f.getlength(w) + 6, y + h_ - 2), radius=8, fill=255)
+                    dt.text((x, y), w, font=f, fill=255); x += f.getlength(w) + f.getlength(" ")
+                y += h_
+            return y
+        y = run(spec["versiculo"], f_b, 54, y, FW - 6) + 22
+        y = run(spec["texto"], f_r, 0, y, FW - 6)
+        return y
+
+    sc = 1.0
+    while True:
+        yy = draw(sc)
+        if yy <= FH - 8 or sc < 0.5:
+            break
+        sc -= 0.04
+    co = persp_coeffs(quad, [(0, 0), (FW, 0), (FW, FH), (0, FH)])
+    warp = lambda m: np.asarray(m.transform((W, H), Image.PERSPECTIVE, tuple(co), Image.BICUBIC).filter(ImageFilter.GaussianBlur(0.7)), np.float32) / 255
+    t, hh = warp(flat), warp(hl)
+    page = np.asarray(bg, np.float32)
+    lime = np.array([196, 244, 110], np.float32) / 255
+    out = page * (1 - hh[..., None] * (1 - lime))                       # grifo multiply
+    ink = np.array([30, 22, 18], np.float32) / 255
+    out = out * (1 - t[..., None] * 0.9 * (1 - ink))                       # tinta multiply
+    return Image.fromarray(out.clip(0, 255).astype(np.uint8))
+
+
+ESTILOS = {"E6": e6, "E1": e1, "E2": e2, "E3": e3, "E5": e5, "E8": e8, "E9": e9}
 
 
 def main(spec_path):
