@@ -188,6 +188,10 @@ def e6(spec, rng):
         bg = bg.transpose(Image.FLIP_LEFT_RIGHT)
         tl, tr, br, bl = q0; q0 = [(bw - tr[0], tr[1]), (bw - tl[0], tl[1]), (bw - bl[0], bl[1]), (bw - br[0], br[1])]
     bg = bg.resize((W, H), Image.LANCZOS); k = W / bw
+    g = spec.get("grade")
+    if g:                                                      # variação de luz da mesma foto: mult RGB, brilho e gama
+        a_ = np.asarray(bg, np.float32) / 255 * np.array(g["rgb"], np.float32); a_ = np.clip(a_ * g.get("brilho", 1.0), 0, 1) ** g.get("gama", 1.0)
+        bg = Image.fromarray((a_ * 255).astype(np.uint8))
     quad = [(x * k, y * k) for x, y in q0]
     FW, FH = 760, 1180
     flat = hl = dt = dh = None
