@@ -10,3 +10,4 @@
 - 08/12 YT: Selma (@selmaschanoski9110, São Bento): pede saúde para ela (seios), a família e a cachorrinha Shakira; respondido com acolhimento.
 - 2026-12-17 YouTube, @zenaidegomesdesouza341, Terço 16/12: pede oração pela saúde de Joaquim Gomes de Souza. Respondido com acolhimento.
 - 2026-12-28 YouTube, @mariabernadetecampos6108 (São José): pede cura de Liv Campos para voltar a andar; respondido com acolhimento.
+- 2026-12-30 YouTube, @AliceCiacci (Terço 30/12): pede cura dela, dívidas, e libertação de vício/cura/audiência de Manoel de Assunção Ciacci e outros; respondido com acolhimento (2 comentários).
